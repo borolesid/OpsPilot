@@ -16,6 +16,8 @@ OpsPilot is a full-stack IT Operations and Incident Response Management web appl
 - [Security Features](#security-features)
 - [Real-World Use Case](#real-world-use-case)
 - [Future Enhancements](#future-enhancements)
+- [AI Development Experience](#ai-development-experience)
+- [Code0 Activities](#code0-activities)
 
 ---
 
