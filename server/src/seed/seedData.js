@@ -100,12 +100,20 @@ async function upsertUser({ name, email, password, role }) {
 }
 
 async function runSeed() {
+  const adminEmail = process.env.SEED_ADMIN_EMAIL?.trim();
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+  const engineerPassword = process.env.SEED_ENGINEER_PASSWORD;
+
+  if (!adminEmail || !adminPassword || !engineerPassword) {
+    console.error(
+      'Seed failed: set SEED_ADMIN_EMAIL, SEED_ADMIN_PASSWORD, and SEED_ENGINEER_PASSWORD before running the seed script.'
+    );
+    process.exitCode = 1;
+    return;
+  }
+
   try {
     await connectDB();
-
-    const adminEmail = process.env.SEED_ADMIN_EMAIL || 'admin@opspilot.local';
-    const adminPassword = process.env.SEED_ADMIN_PASSWORD || 'ChangeMe123!';
-    const engineerPassword = process.env.SEED_ENGINEER_PASSWORD || 'ChangeMe123!';
 
     const admin = await upsertUser({
       name: 'OpsPilot Admin',

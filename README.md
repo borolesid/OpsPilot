@@ -42,12 +42,18 @@ Edit `server/.env` and configure:
 
 ```bash
 cd server
+copy .env.example .env
 npm run seed
 ```
 
+Before running the seed script, set `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`, and
+`SEED_ENGINEER_PASSWORD` in `server/.env` to values you choose. The script does not
+provide default credentials. It skips existing users and does not change their
+accounts or passwords.
+
 Creates:
-- **1 Admin:** `SEED_ADMIN_EMAIL` (default `admin@opspilot.local`) / `SEED_ADMIN_PASSWORD` (default `ChangeMe123!`)
-- **2 Engineers:** `ravi.engineer@opspilot.local`, `ananya.engineer@opspilot.local` / `SEED_ENGINEER_PASSWORD` (default `ChangeMe123!`)
+- **1 Admin:** configured by `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD`
+- **2 Engineers:** `ravi.engineer@opspilot.local`, `ananya.engineer@opspilot.local`, using `SEED_ENGINEER_PASSWORD`
 - **6 Starter Knowledge Base articles** tagged as starter guides (`isDemoData: true`)
 - *Does not create fake incidents or fake analytics metrics.*
 

@@ -2,7 +2,7 @@ const Service = require('../models/Service');
 const HealthCheck = require('../models/HealthCheck');
 const Incident = require('../models/Incident');
 const { checkService } = require('../services/monitorService');
-const { isValidHttpUrl, isValidObjectId, sanitizeNumber } = require('../utils/validators');
+const { validateServiceUrl, isValidObjectId, sanitizeNumber } = require('../utils/validators');
 
 async function listServices(req, res, next) {
   try {
@@ -133,8 +133,9 @@ async function createService(req, res, next) {
     if (!name || name.trim().length < 2) {
       return res.status(400).json({ message: 'Service name must be at least 2 characters.' });
     }
-    if (!isValidHttpUrl(url)) {
-      return res.status(400).json({ message: 'Please enter a valid http:// or https:// URL.' });
+    const urlValidation = await validateServiceUrl(url);
+    if (!urlValidation.valid) {
+      return res.status(400).json({ message: urlValidation.message });
     }
 
     const parsedExpected =
@@ -196,8 +197,9 @@ async function updateService(req, res, next) {
       service.name = String(name).trim();
     }
     if (url !== undefined) {
-      if (!isValidHttpUrl(url)) {
-        return res.status(400).json({ message: 'Please enter a valid http:// or https:// URL.' });
+      const urlValidation = await validateServiceUrl(url);
+      if (!urlValidation.valid) {
+        return res.status(400).json({ message: urlValidation.message });
       }
       service.url = String(url).trim();
     }
