@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+server/node_modules/
+client/node_modules/
+
+# Environment variables (NEVER commit secrets)
+.env
+server/.env
+client/.env
+.env.local
+.env.*.local
+
+# Production builds
+dist/
+client/dist/
+build/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build files
+dist/
+
+# Logs
+*.log
+
+# Operating system files
+Thumbs.db
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
