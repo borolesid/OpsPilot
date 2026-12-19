@@ -1,396 +1,419 @@
-OpsPilot --- Intelligent IT Operations & Incident Response Platform
-OpsPilot is a full-stack MERN web application for monitoring
-websites and APIs, detecting service failures, managing incidents, and
-helping engineers investigate and resolve operational issues.
+# OpsPilot – Intelligent IT Operations & Incident Response Platform
 
-It periodically checks registered endpoints, records response times and
-availability, creates incidents after repeated failures, detects service
-recovery, and provides incident analysis through the Google Gemini API
-when configured. If Gemini is unavailable or no API key is provided, the
-application uses clearly labelled rule-based fallback suggestions.
-Table of Contents
-- Key Features
-- Technology Stack
-- Application Architecture
-- Project Structure
-- Prerequisites
-- Installation and Setup
-- Environment Variables
-- Demo Workflow
-- Security
-- Testing and Verification
-- Code0 Development Activities
-- Screenshots
-- Future Improvements
-Key Features
-1. System Health Monitoring
-- Register, edit, enable, disable, and monitor website or API
-  endpoints.
-- Run scheduled health checks using node-cron and perform manual
-  checks.
-- Record HTTP status codes, response latency, and check history.
-- Display service health as Online, Degraded, or Offline.
-2. Automatic Incident Detection
-- Create incidents when a service reaches its configured
-  consecutive-failure threshold.
-- Assign severity based on configured rules and service criticality.
-- Avoid creating duplicate active incidents for the same ongoing
-  outage.
-- Track repeated occurrences and detect service recovery.
-3. AI-Assisted Incident Analysis
-- Submit incident error details and available health-check information
-  for analysis.
-- Use the Google Gemini API when a valid API key is configured.
-- Display clearly labelled rule-based suggestions when Gemini is
-  unavailable.
-- Present possible causes, troubleshooting steps, and recommended
-  solutions.
-- Show related historical incidents and relevant Knowledge Base
-  articles where available.
-4. Incident Management
-- View incident details, severity, status, affected service, and
-  failure information.
+OpsPilot is a full-stack IT Operations and Incident Response Management web application built using the MERN stack. It helps organizations monitor their websites and API endpoints, automatically detect service failures, manage incidents, analyze technical issues using AI, and track system health through an analytics dashboard.
+
+## Table of Contents
+
+- [Project Overview](#project-overview)
+- [Key Features](#key-features)
+- [Technology Stack](#technology-stack)
+- [User Roles](#user-roles)
+- [How It Works](#how-it-works)
+- [Application Screenshots](#application-screenshots)
+- [Project Architecture](#project-architecture)
+- [Installation and Setup](#installation-and-setup)
+- [Environment Configuration](#environment-configuration)
+- [Security Features](#security-features)
+- [Real-World Use Case](#real-world-use-case)
+- [Future Enhancements](#future-enhancements)
+
+---
+
+## Project Overview
+
+IT teams need to continuously monitor their applications and respond quickly when services become unavailable.
+
+OpsPilot provides a centralized platform to simplify this process.
+
+It monitors registered service endpoints, records their health-check results, identifies repeated failures, creates incidents automatically, and helps engineers investigate and resolve issues.
+
+The platform also provides AI-assisted incident analysis and analytics to help teams understand system performance.
+
+**Project Type:** Full-Stack Web Application  
+**Project Name:** OpsPilot  
+**Domain:** IT Operations and Incident Management  
+**Architecture:** MERN Stack  
+
+## Key Features
+
+### 1. System Health Monitoring
+
+- Register websites and API endpoints for monitoring.
+- Perform automated health checks.
+- Track service availability and response time.
+- Display Online, Offline, and Degraded service statuses.
+- View service monitoring history.
+- Enable or pause scheduled monitoring.
+- Perform manual health checks.
+
+### 2. Automatic Incident Detection
+
+- Detect repeated service failures.
+- Automatically generate incidents based on configured failure thresholds.
+- Assign incident severity: Critical, High, Medium, and Low.
+- Prevent duplicate active incidents for the same failure.
+- Detect service recovery.
+- Update incident information when appropriate.
+
+### 3. AI-Powered Incident Analysis
+
+- Analyze incidents using the Gemini API when configured.
+- Identify possible causes of technical failures.
+- Generate troubleshooting steps.
+- Suggest possible solutions.
+- Provide fallback analysis when AI assistance is unavailable.
+
+### 4. Incident Management
+
+- View and manage generated incidents.
 - Assign incidents to engineers.
-- Manage incident status through Open, In Progress, Resolved, and
-  Closed.
-- Update priority, add investigation notes, and record resolution
-  details.
-- Review incident activity history.
-5. Notifications
-- Display in-app notifications for relevant incident and service
-  events.
-- Show unread notification counts.
-- Support notification read-state updates.
-- Notify users about events such as incident creation, assignment, and
-  service recovery.
-6. Analytics and Reporting
-- Display service and incident metrics based on application data.
-- Track availability, response time, and mean time to resolution
-  (MTTR).
-- Visualize incident and monitoring trends across supported time
-  ranges.
-- Use interactive charts to help administrators understand operational
-  reliability.
-Technology Stack
-  Layer                    Technologies
-  Frontend                 React, Vite, JavaScript, HTML, CSS
-Backend                  Node.js, Express.js
-Database                 MongoDB Atlas, Mongoose
-API communication        REST APIs, Axios
-Authentication           JSON Web Tokens (JWT), bcrypt
-Monitoring scheduler     node-cron
-Data visualization       Recharts
-AI integration           Google Gemini API with rule-based fallback
-Development assistance   Code0 VS Code Extension
-Application Architecture
-OpsPilot follows a client-server architecture:
-                  OpsPilot Web Application
-                           |
-                 React + Vite Frontend
-                           |
-                    Axios / REST API
-                           |
-                 Node.js + Express Server
-                           |
-       +-------------------+-------------------+
-       |                   |                   |
-  Controllers           Middleware          Services
-       |                   |                   |
-       +-------------------+-------------------+
-                           |
-                    Mongoose Models
-                           |
-                     MongoDB Atlas
+- Track incident status.
+- Add investigation notes.
+- Record resolution details.
+- Maintain incident history.
 
-       Background Monitoring: node-cron
-       Incident Analysis: Gemini API / Rule-based fallback
-The React frontend communicates with the Express backend through REST
-APIs. The backend validates requests, applies authentication and
-authorization where required, processes application logic, and reads or
-writes data through Mongoose models. A scheduled monitoring job checks
-enabled services and records their health results.
-Project Structure
-The main project folders are organized as follows:
-OpsPilot/
-├── client/
-│   ├── public/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── context/
-│   │   └── services/
-│   ├── .env.example
-│   └── package.json
-│
-├── server/
-│   ├── src/
-│   │   ├── controllers/
-│   │   ├── models/
-│   │   ├── routes/
-│   │   ├── middleware/
-│   │   ├── services/
-│   │   ├── utils/
-│   │   └── seed/
-│   ├── .env.example
-│   └── package.json
-│
-├── .gitignore
-└── README.md
-The structure above highlights the main application areas. Individual
-files and folders may vary as the project evolves.
-Prerequisites
-Install or prepare the following before running the application:
-- Node.js: Version 18 or later (developed and tested with Node.js
-  v24.14.1).
-- npm: Installed with Node.js.
-- MongoDB: MongoDB Atlas cluster or a local MongoDB instance.
-- Google Gemini API key: Optional. Without it, the application can
-  use its rule-based fallback mode.
-- Git: Recommended for version control.
-Installation and Setup
-1. Clone the repository
-git clone <YOUR_PUBLIC_GITHUB_REPOSITORY_URL>
-cd OpsPilot
-Replace the placeholder with the URL of your published repository.
-2. Configure the backend
-Open a terminal in the project root and run:
-cd server
-npm install
-copy .env.example .env
-Open server/.env and configure the required values. See Environment
-Variables.
-3. Configure the frontend
-Open a second terminal from the project root and run:
-cd client
-npm install
-copy .env.example .env
-The example frontend configuration uses the local backend API address.
-Change it only if your backend runs at a different address.
-4. Optional: Seed initial accounts and Knowledge Base articles
-Configure these values in server/.env before running the seed command:
-- SEED_ADMIN_EMAIL
-- SEED_ADMIN_PASSWORD
-- SEED_ENGINEER_PASSWORD
-Then, from the server directory, run:
-npm run seed
-The seed script requires explicit seed credentials. It does not provide
-default passwords. Existing users are skipped rather than recreated or
-having their passwords overwritten. The script also adds starter
-Knowledge Base articles when they do not already exist.
+**Incident statuses:**
+- Open
+- In Progress
+- Resolved
+- Closed
 
-The starter engineer email addresses are:
-- ravi.engineer@opspilot.local
-- ananya.engineer@opspilot.local
-Both use the engineer password configured through
-SEED_ENGINEER_PASSWORD. Set strong credentials privately in your local
-environment; do not publish them.
+### 5. Notification Management
 
-The seed script does not create fake live incidents or fake analytics
-metrics.
-5. Start the backend
-From the server directory:
-npm run dev
-By default, the backend runs at:
-http://localhost:5000
-6. Start the frontend
-From the client directory in the second terminal:
-npm run dev
-Open the frontend address shown by Vite. The default local address is:
-http://localhost:5173
-Keep both development terminals running while using the application.
-Environment Variables
-Backend (server/.env)
-  Variable                            Purpose
-  PORT                              Backend server port (commonly
-5000)
+- Receive notifications about incident creation.
+- Get incident assignment notifications.
+- Receive critical incident alerts.
+- Get service recovery notifications.
+- Mark individual notifications as read.
+- Mark all notifications as read.
 
-  NODE_ENV                          Runtime environment, such as
-development or production
+### 6. Analytics and Reporting
 
-  SERVER_BASE_URL                   Base URL of the backend
+- View total registered services.
+- Track active and resolved incidents.
+- Monitor service availability.
+- Analyze response-time information.
+- View incident trends.
+- Identify frequently failing services.
+- Track Mean Time to Resolution (MTTR).
 
-  MONGODB_URI                       MongoDB connection string
+## Technology Stack
 
-  JWT_SECRET                        Private secret used to sign
-authentication tokens
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend user interface |
+| Vite | Frontend development and build tool |
+| Node.js | Backend runtime |
+| Express.js | REST API development |
+| MongoDB Atlas | Cloud database |
+| Mongoose | MongoDB object modeling |
+| JavaScript | Application logic |
+| Axios | API communication |
+| Recharts | Analytics and data visualization |
+| JWT | Authentication |
+| bcrypt | Password hashing |
+| node-cron | Scheduled monitoring tasks |
+| Gemini API | AI-powered incident analysis |
+| CSS | Responsive user interface |
 
-  JWT_EXPIRES_IN                    JWT expiration duration
+## User Roles
 
-  CLIENT_URL                        Frontend origin allowed by CORS
+OpsPilot supports two user roles:
 
-  GEMINI_API_KEY                    Optional Gemini API key
+### Admin
 
-  GEMINI_MODEL                      Gemini model configured for
-analysis
+- Access the main dashboard.
+- Register, edit, and delete monitored services.
+- Manage monitoring settings.
+- View and manage incidents.
+- Assign incidents to engineers.
+- Access analytics and reports.
+- Manage application users.
 
-  MONITOR_CRON                      Monitoring scheduler expression
+### Engineer
 
-  DEFAULT_FAILURE_THRESHOLD         Default number of failures before
-incident creation
+- View assigned incidents.
+- Investigate technical issues.
+- Use AI-assisted incident analysis.
+- Add investigation notes.
+- Update incident status.
+- Record resolution details.
 
-  SEED_ADMIN_EMAIL                  Admin email used by the optional
-seed script
+## How It Works
 
-  SEED_ADMIN_PASSWORD               Admin password used by the optional
-seed script
-SEED_ENGINEER_PASSWORD            Password used for seeded engineer
-accounts
-Use the supplied server/.env.example as the starting point. Set actual
-values in your local server/.env file. Use a long, unique JWT secret
-and valid MongoDB credentials.
-Frontend (client/.env)
-  Variable                            Purpose
-  VITE_API_URL                      Backend API base URL; local
-example:
-http://localhost:5000/api
-Do not commit .env files, database credentials, JWT secrets, or API
-keys. Only the example environment files with placeholders should be
-included in the repository.
-Demo Workflow (Development Only)
-OpsPilot includes a development/testing endpoint:
-http://localhost:5000/api/demo-target
-This endpoint is intended for local demonstration and is disabled in
-production.
+The application follows an automated incident management workflow.
 
-If the development dashboard provides the demo target simulator, the
-workflow can be used to demonstrate a service outage and recovery:
-1. Sign in with an administrator account.
-2. Register or open the development demo service using the demo
-   endpoint.
-3. Confirm that the service initially responds successfully.
-4. Use the development simulator to switch the demo target to an
-   unavailable response (HTTP 503), if that control is available in
-   your current build.
-5. Run health checks or wait for the configured monitoring schedule.
-6. Confirm that repeated failures trigger an incident according to the
-   configured threshold.
-7. Restore the demo target to its healthy response.
-8. Run another health check and confirm that service recovery is
-   recorded on the incident.
-The exact detection timing depends on the service's check interval and
-failure threshold. Do not use the development demo endpoint as a
-production monitoring target.
-Security
-Security-related implementation includes:
-- Seed accounts require explicitly configured credentials; no default
-  seed passwords are provided.
-- Environment example files contain placeholders rather than real
-  secrets.
-- .env files and dependency folders are excluded from version
-  control through .gitignore.
-- Service URLs are validated before being saved and before monitoring
-  checks.
-- DNS-resolved private and special-use IP addresses are blocked to
-  reduce server-side request forgery (SSRF) risk.
-- Monitoring connections use validated addresses, and redirect
-  destinations are checked before being followed.
-- The existing local demo endpoint is allowed only in development
-  under its specific exception.
-- Authentication and role-based access controls protect application
-  routes and operations.
-These measures reduce risk but do not make the application
-production-hardened. A production deployment should receive additional
-security review, infrastructure configuration, and testing.
-Testing and Verification
-The following workflows have been manually exercised during development:
-- Backend starts and connects to MongoDB.
-- Frontend loads and an administrator can sign in.
-- Development demo endpoint returns a response.
-- A private loopback service URL is rejected by URL validation.
-- The demo service displays monitoring status, HTTP response
-  information, latency, and check history.
-- Repeated service failures create incidents, and service recovery is
-  recorded.
-- Incident analysis returns troubleshooting suggestions.
-- Investigation notes can be added to an incident.
-- An incident can be assigned to an engineer.
-JavaScript syntax checks were also run on the files changed during the
-security remediation.
+1. The Admin registers a website or API endpoint.
+2. OpsPilot performs scheduled health checks.
+3. The monitoring system records response time and service status.
+4. Repeated failures trigger automatic incident creation.
+5. The Admin assigns the incident to an Engineer.
+6. The Engineer uses AI-assisted analysis to investigate the issue.
+7. The Engineer applies a solution and records the resolution.
+8. OpsPilot detects service recovery through subsequent health checks.
+9. The incident can be resolved and closed.
+10. Analytics provide an overview of service performance and incident history.
 
-Testing note: These checks do not replace a complete automated test
-suite. DNS edge cases, redirect attack scenarios, all role permissions,
-production deployment behavior, and every API error path should be
-tested further before production use.
+## Application Screenshots
 
-To create a production frontend build:
-cd client
-npm run build
-Code0 Development Activities
-The Code0 VS Code Extension was used as an AI development assistant
-during the project. The following activities describe work actually
-carried out with the extension.
-Activity 1 --- Application Architecture Analysis
-Objective: Understand the existing application structure and how its
-main components communicate.
+The following screenshots demonstrate the main modules of OpsPilot.
 
-How Code0 helped: - Inspected the React/Vite frontend and Express
-backend. - Traced API communication, authentication, database models,
-routes, and controllers. - Explained the scheduled monitoring workflow
-and the main application modules.
+### 1. Dashboard
 
-Outcome: Gained a clearer understanding of the project architecture
-and the relationship between frontend, backend, database, and monitoring
-components. This activity was analysis-only and did not modify project
-files.
-Activity 2 --- Security and Bug Audit
-Objective: Identify potential security weaknesses and implementation
-issues.
+Displays system health, service statistics, incident summaries, and analytics.
 
-How Code0 helped: - Reviewed seed account configuration and
-environment examples. - Examined service URL validation and monitoring
-behavior for SSRF risks. - Flagged additional concerns involving request
-rate limiting, input validation, incident lifecycle handling, and
-monitoring reliability.
-
-Outcome: Produced a prioritized list of security and code-quality
-findings to guide remediation.
-Activity 3 --- Security Remediation
-Objective: Address selected security findings without changing the
-application's main modules or API contracts.
-
-How Code0 helped: - Removed default credential fallbacks from the
-seed script and required explicit seed credentials. - Replaced
-credential-like example values with safe placeholders. - Added service
-URL and DNS validation, private/special-use address blocking, validated
-monitoring connections, and redirect destination checks. - Updated setup
-documentation.
-
-Outcome: Implemented the selected security changes and passed the
-declared JavaScript syntax checks. Backend startup, database
-connectivity, local demo endpoint behavior, private URL rejection, and
-the existing administrator login were subsequently checked manually. A
-full automated SSRF and redirect test suite was not run.
-Screenshots
-Add genuine screenshots of your running application to this section
-before publishing the repository.
-
-Suggested screenshots:
-1. Login page
-2. Main dashboard and analytics
-3. Services monitoring page
-4. Incident list
-5. Incident details and AI-assisted analysis
-6. Notifications or Knowledge Base page
-You can create a screenshots/ folder in the repository and embed
-images using relative paths, for example:
 ![OpsPilot Dashboard](screenshots/dashboard.png)
-Only add screenshots that you have actually captured from the
-application. Avoid including credentials, API keys, personal data, or
-private connection details.
-Future Improvements
-- Add automated unit and integration tests for backend services and
-  API routes.
-- Expand DNS, redirect, and SSRF security test coverage.
-- Add more detailed monitoring and incident trend reports.
-- Improve deployment configuration, logging, and operational
-  observability.
-- Add further validation and usability improvements based on testing.
-Project Status
-OpsPilot is an academic full-stack application project developed to
-demonstrate MERN application development, service monitoring, incident
-management, AI-assisted troubleshooting, and the use of an AI coding
-assistant.
 
-It is a development project and should not be treated as a
-production-ready monitoring or incident-response platform without
-further testing and security review.
+### 2. System Health Monitoring
+
+Displays registered services, monitoring statuses, uptime, response time, and available actions.
+
+![Services Monitoring](screenshots/services.png)
+
+### 3. Incident Management
+
+Displays incidents with their severity, status, and assigned engineers.
+
+![Incident Management](screenshots/incidents.png)
+
+### 4. Incident Details and AI Analysis
+
+Displays incident information, possible causes, troubleshooting steps, recommendations, and resolution details.
+
+![Incident Details](screenshots/incident-details.png)
+
+### 5. Notifications
+
+Displays incident-related notifications and their read/unread status.
+
+![Notifications](screenshots/notifications.png)
+
+## Project Architecture
+
+OpsPilot follows a client-server architecture.
+
+### Frontend
+
+The React application provides the user interface and communicates with the backend through REST APIs using Axios.
+
+### Backend
+
+The Express.js server handles authentication, authorization, service monitoring, incident management, notifications, and analytics.
+
+### Database
+
+MongoDB stores application data, including users, registered services, health-check records, incidents, and notifications.
+
+### AI Integration
+
+The backend integrates with the Gemini API for AI-assisted incident analysis when configured.
+
+### Architecture Flow
+
+```text
+                 USER
+                   |
+                   v
+          REACT FRONTEND
+             (Vite)
+                   |
+                   v
+          AXIOS / REST APIs
+                   |
+                   v
+          EXPRESS.JS SERVER
+                   |
+          +--------+--------+
+          |        |        |
+          v        v        v
+      MongoDB   Monitoring  Gemini API
+      Atlas     Scheduler   (AI Analysis)
+          |        |
+          v        v
+       Application Incident
+          Data    Detection
+                   |
+                   v
+            Notifications
+                   |
+                   v
+             React Dashboard
+```
+
+## Installation and Setup
+
+Follow these steps to run OpsPilot locally.
+
+### Prerequisites
+
+Install the following:
+
+- Node.js and npm
+- MongoDB Atlas account
+- Git
+- Code editor (VS Code recommended)
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/borolesid/OpsPilot.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd OpsPilot
+```
+
+### 2. Configure the Backend
+
+Navigate to the server folder:
+
+```bash
+cd server
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create your local environment file using the provided example:
+
+**Windows PowerShell:**
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Configure the required environment variables in `server/.env`.
+
+### 3. Configure the Frontend
+
+Open another terminal and navigate to the client folder:
+
+```bash
+cd OpsPilot/client
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create the frontend environment file:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Configure the frontend environment variables according to `client/.env.example`.
+
+### 4. Start the Backend
+
+From the server directory, run:
+
+```bash
+npm run dev
+```
+
+The backend connects to MongoDB and starts the API server.
+
+### 5. Start the Frontend
+
+From the client directory, run:
+
+```bash
+npm run dev
+```
+
+Open the local frontend URL displayed in the terminal, normally:
+
+```text
+http://localhost:5173
+```
+
+**Note:** Configure your MongoDB connection, authentication secrets, and other required settings before starting the application. Never upload actual `.env` files or API keys to GitHub.
+
+## Environment Configuration
+
+The project includes example environment files:
+
+- `server/.env.example`
+- `client/.env.example`
+
+Use these files to identify the required configuration variables.
+
+Typical configuration categories include:
+
+- MongoDB connection URI
+- Backend port
+- JWT authentication secret
+- Gemini API key, if AI analysis is enabled
+- Frontend backend API URL
+
+Use your own credentials and configuration values. Do not commit real credentials or secrets.
+
+## Security Features
+
+OpsPilot includes security measures such as:
+
+- JWT-based authentication.
+- Password hashing using bcrypt.
+- Role-based access control.
+- Protected backend routes.
+- Input validation.
+- Server-side URL validation for service monitoring.
+- Protection against requests to private and restricted IP addresses.
+- Environment-based configuration for sensitive values.
+
+## Real-World Use Case
+
+Consider an organization operating an e-commerce platform.
+
+Its payment API becomes unavailable and starts returning server errors.
+
+Using OpsPilot:
+
+1. The monitoring system detects repeated failures.
+2. An incident is automatically generated.
+3. The Admin assigns the incident to an Engineer.
+4. The Engineer reviews the AI-assisted troubleshooting suggestions.
+5. The Engineer investigates and fixes the issue.
+6. The monitoring system detects that the service is responding normally again.
+7. The Engineer records the resolution and closes the incident.
+8. The management team reviews the incident and availability analytics.
+
+This helps IT teams monitor services, coordinate incident response, and track system reliability from one platform.
+
+**Note:** OpsPilot assists with monitoring, analysis, and incident coordination. It does not automatically repair the monitored external services.
+
+## Future Enhancements
+
+Possible improvements for future versions include:
+
+- Email and SMS alert integration.
+- Advanced monitoring reports.
+- More detailed service dependency mapping.
+- Customizable analytics and reporting.
+- Integration with external ticketing platforms.
+- Containerized deployment using Docker.
+- Production deployment with cloud hosting.
+
+---
+
+## Repository
+
+**GitHub:** https://github.com/borolesid/OpsPilot
+
+## Project Status
+
+OpsPilot is a developed full-stack project with service monitoring, automatic incident management, AI-assisted analysis, notifications, and analytics functionality.
+
+Further improvements and deployment can be added in future versions.
+
+---
+
+**Developed as a Full-Stack IT Operations and Incident Response Management Project.**
