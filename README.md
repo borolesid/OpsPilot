@@ -404,6 +404,39 @@ Possible improvements for future versions include:
 
 ---
 
+## AI Development Experience
+
+AI tools were used as development assistants throughout the development of OpsPilot.
+
+- Used AI assistance to plan the application architecture and organize frontend and backend modules.
+- Used AI assistance to develop and review React components, Express APIs, MongoDB models, and application workflows.
+- Used AI assistance to understand and debug frontend, backend, API, and database issues.
+- Used AI assistance to review security concerns and improve application reliability.
+- Used AI assistance to prepare project documentation and explain technical concepts.
+
+AI tools helped speed up development and problem-solving. The generated suggestions were reviewed, integrated, and tested during development.
+
+## Code0 Activities
+
+The Code0 VS Code extension was used during development to review the application, identify potential issues, and improve code quality.
+
+### Activity 1: Application Architecture Analysis
+- Reviewed the project structure and overall MERN architecture.
+- Analyzed frontend components, backend routes, controllers, models, and middleware.
+- Reviewed authentication, authorization, and application workflows.
+
+### Activity 2: Security and Code Review
+- Used Code0 to identify potential security vulnerabilities and logic issues.
+- Reviewed environment configuration and seed administrator credentials.
+- Examined service monitoring, URL validation, incident management, and error-handling logic.
+
+### Activity 3: Security Improvements
+- Improved seed administrator configuration to avoid default credentials.
+- Updated environment example files with safe placeholder values.
+- Strengthened service URL validation to prevent requests to private or restricted IP addresses.
+- Added safeguards for redirect handling and public IP validation.
+- Performed JavaScript syntax checks and tested important application behavior after the changes.
+
 ## Repository
 
 **GitHub:** https://github.com/borolesid/OpsPilot
